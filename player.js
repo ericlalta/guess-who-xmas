@@ -1,6 +1,8 @@
 import { connect, uid } from './net.js';
 import { el, face } from './ui.js';
 import { confetti } from './scene.js';
+import { logo } from './logo.js';
+const mark = logo();
 
 const app = document.getElementById('app');
 const suffix = new URLSearchParams(location.search).get('d') || '';   // lets one browser test several players
@@ -114,7 +116,7 @@ function join(j) { joining = j; typing = false; net.send({ t: 'join', id: me, ..
 
 function askCode() {
   const input = el('input', { maxLength: 8, placeholder: 'Game code', 'aria-label': 'Game code', autocapitalize: 'characters' });
-  app.replaceChildren(el('h1.ptitle', {}, 'Guess who'), card(el('h2', {}, 'Enter the game code'),
+  app.replaceChildren(mark, el('h1.ptitle', {}, 'Guess who'), card(el('h2', {}, 'Enter the game code'),
     el('form', { onsubmit: e => { e.preventDefault(); const c = input.value.trim().toUpperCase(); if (c) { location.hash = c; location.reload(); } } }, input, el('button.go', {}, 'Join'))));
 }
 
@@ -124,6 +126,6 @@ function render() {
     !joined && st?.players.map(p => p.pid), rosterRev, st?.stage === 'vote' && Date.now() >= deadline, Date.now() - lastHeard > 12000]);
   if (key === shown) return; shown = key;
   const p = st?.players.find(x => x.id === me);
-  app.replaceChildren(el('h1.ptitle', {}, 'Guess who', el('small', {}, 'Polaris X-mas edition')), view(), p ? el('footer.who', {}, p.name) : '');
+  app.replaceChildren(mark, el('h1.ptitle', {}, 'Guess who', el('small', {}, 'Polaris X-mas edition')), view(), p ? el('footer.who', {}, p.name) : '');
   clock();
 }

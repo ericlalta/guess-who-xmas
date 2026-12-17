@@ -1,6 +1,7 @@
 import { connect, newCode, uid } from './net.js';
 import { el, $, face } from './ui.js';
 import { confetti } from './scene.js';
+import { logo } from './logo.js';
 import { initAudio, playMusic, stopMusic, setVolume, fx } from './audio.js';
 import * as db from './store.js';
 
@@ -35,7 +36,7 @@ function home() {
   const running = game && game.stage !== 'lobby' && game.stage !== 'off';
   const n = withStory().length;
   app.replaceChildren(lights(), el('section.home', {},
-    title(),
+    logo(), title(),
     el('div.homebtns', {},
       running && el('button.go', { onclick: () => openGame(true) }, 'Continue the game'),
       el('button' + (running ? '.ghost' : '.go'), { onclick: () => { if (!n) return setup(); if (!running || confirm('Start over? Scores of the running game are cleared.')) openGame(false); } }, running ? 'Start over' : n ? 'Open the lobby' : 'Set up the quiz'),
@@ -213,7 +214,7 @@ function show() {
 function stage(cls, next, ...kids) {
   const vol = el('input', { type: 'range', min: 0, max: 1, step: .05, value: volume, 'aria-label': 'Volume', oninput: e => { volume = +e.target.value; setVolume(volume); } });
   app.replaceChildren(el('section.stage.' + cls, {}, ...kids), el('nav.bar', {},
-    el('button.quiet', { onclick: () => { stopMusic(); clearTimers(); home(); } }, 'Home'), netDot(), el('label.vol', {}, 'Sound', vol),
+    el('button.quiet', { onclick: () => { stopMusic(); clearTimers(); home(); } }, 'Home'), netDot(), el('label.vol', {}, 'Sound', vol), game.stage !== 'lobby' && logo('mini'),
     next && el('button.go', { id: 'next', onclick: e => { e.currentTarget.blur(); next[1](); } }, next[0], el('kbd', {}, 'Space'))));
 }
 let volume = .8;
@@ -226,7 +227,7 @@ function lobby() {
   stage('lobby', ['Start the quiz', () => { if (players().length || confirm('Nobody has joined yet. Start anyway?')) startQuiz(); }],
     lights(), el('div.lobbygrid', {},
       el('div.qrcard', {}, el('div.qr', { innerHTML: qr.createSvgTag({ scalable: true, margin: 1 }) }), el('b', {}, 'Scan to join'), copy),
-      el('div', {}, title(), el('p.count', { id: 'count' }), el('div.chips', { id: 'chips' }))));
+      el('div', {}, el('div.brand', {}, logo(), title()), el('p.count', { id: 'count' }), el('div.chips', { id: 'chips' }))));
   drawPlayers();
 }
 function drawPlayers() {
@@ -240,8 +241,15 @@ function drawPlayers() {
   }
 }
 
-const letter = small => { const s = person(owner()).story.trim();
-  return el('blockquote.letter' + (small ? '.small' : ''), { style: `--fit:${Math.max(.46, Math.min(1, Math.sqrt(170 / Math.max(s.length, 1))))}` }, s); };
+// A short first line is the title of the story.
+function letter(small) {
+  const s = person(owner()).story.trim(), cut = s.indexOf('\n');
+  const head = cut > 0 && cut <= 70 ? s.slice(0, cut).trim() : '', body = head ? s.slice(cut).trim() : s;
+  const n = el('blockquote.letter' + (small ? '.small' : ''), {}, head && !small && el('strong', {}, head), body);
+  const fit = () => { for (let f = small ? 1 : Math.min(1, Math.sqrt(190 / Math.max(body.length, 1)) + .1); f >= .4; f -= .02) { n.style.setProperty('--fit', f); if (n.scrollHeight <= n.clientHeight) break; } };
+  requestAnimationFrame(fit); document.fonts?.ready.then(fit); setTimeout(fit, 60);
+  return n;
+}
 
 function story() {
   playMusic('wish');

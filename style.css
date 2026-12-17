@@ -24,7 +24,8 @@ button{cursor:pointer;border:0}
 
 /* home + stage (1rem = 1% of the screen width) */
 .host[data-mode=stage] #app{height:100dvh;overflow:hidden}
-.home{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3rem;padding-bottom:9rem}
+.home{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.8rem;padding:4rem 0 5rem}
+.home .logo{width:19rem}.home .title span{font-size:10.5rem}.home .title small{font-size:3.2rem}
 .title{text-align:center;text-shadow:0 .35rem 0 rgba(8,21,48,.55)}
 .title span{display:block;font-size:13rem;color:var(--snow);animation:drop 1s cubic-bezier(.3,1.5,.5,1) both}
 .title small{display:inline-block;font-size:3.6rem;color:var(--gold);animation:drop .9s .25s cubic-bezier(.3,1.4,.5,1) both}
@@ -64,7 +65,8 @@ button{cursor:pointer;border:0}
 
 .letter{--s:calc(3.9rem*var(--fit));font-size:var(--s);line-height:1.38;color:var(--ink);background:var(--snow);max-width:78rem;max-height:34rem;overflow:auto;padding:3.4rem 4.4rem;border-radius:1rem;white-space:pre-wrap;box-shadow:0 1.4rem 3rem rgba(5,14,32,.45);border:.9rem solid;border-image:repeating-linear-gradient(135deg,var(--red) 0 2rem,var(--snow) 2rem 4rem,var(--green) 4rem 6rem,var(--snow) 6rem 8rem) 14;animation:unfold .8s cubic-bezier(.2,1.2,.4,1) both;transform-origin:top}
 @keyframes unfold{from{transform:perspective(90rem) rotateX(-80deg);opacity:0}}
-.letter.small{--s:calc(2.1rem*max(var(--fit),.72));padding:1.3rem 2rem;max-height:13rem;border-width:.5rem;animation:none;margin-top:1rem}
+.letter strong{display:block;font:400 1.35em/1.15 var(--head);color:var(--red);margin-bottom:.45em}
+.letter.small{--s:calc(2.1rem*var(--fit));padding:1.3rem 2rem;max-height:13rem;border-width:.5rem;animation:none;margin-top:1rem}
 .vote{justify-content:space-between;gap:1rem;padding-top:2rem}
 .votetop{display:grid;grid-template-columns:1fr 14rem;gap:3rem;width:100%;align-items:center}
 .clock{position:relative;width:14rem;height:14rem;background:rgba(10,26,51,.88);border-radius:50%}
@@ -129,6 +131,14 @@ button{cursor:pointer;border:0}
 .rest{display:flex;flex-wrap:wrap;justify-content:center;gap:.7rem 1rem;min-height:10.5rem;align-content:flex-start;width:100%}
 .restrow{display:flex;align-items:center;gap:.9rem;background:rgba(10,26,51,.88);border-radius:99px;padding:.45rem 1.6rem .45rem 1.4rem;font-size:1.6rem;animation:pop .45s cubic-bezier(.3,1.7,.5,1)}
 .restrow .face{width:3.4rem;height:3.4rem;font-size:1.7rem}.restrow b{color:var(--gold);font:400 1.8rem var(--head)}
+
+/* logo */
+.logo svg{display:block;width:100%;height:auto;overflow:visible}
+.lflakes circle{animation:lfall 5s linear infinite}
+@keyframes lfall{to{transform:translate(8px,128px)}}
+.brand{display:flex;align-items:center;gap:2.6rem}.brand .logo{width:15rem;flex:none}.lobby .brand .title span{font-size:7.4rem}.lobby .brand .title small{font-size:2.6rem}
+.logo.mini{width:4.9rem;margin-left:1rem}.mini .caps{display:none}
+.phone .logo{width:92px;margin-bottom:-8px}
 
 /* setup */
 .setup{max-width:940px;margin:24px auto;background:var(--snow);color:var(--ink);border-radius:16px;padding:28px;font-weight:500;position:relative}
